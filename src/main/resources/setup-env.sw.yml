@@ -1,0 +1,30 @@
+id: setupEnv
+version: "1.0"
+name: Setup Env
+start: CreateGitlabRepo
+states:
+  - name: CreateGitlabRepo
+    type: operation
+    actions:
+      - name: createGitlabRepoAction
+        subFlowRef: createGitlabRepo
+        actionDataFilter:
+          useResults: false
+    transition: CreateArgoCDConfigs
+  - name: CreateArgoCDConfigs
+    type: foreach
+    # stageItem, is the iteration variable over the stages array passed as input.
+    # Every entry is a json with the Stage structure.
+    # Use $stageItem to access it inside the foreach actions, subflows has access to it too.
+    iterationParam: "stageItem"
+    inputCollection: ".stages"
+    actions:
+      - name: createArgoCDConfigAction
+        subFlowRef: createArgoCDConfig
+        actionDataFilter:
+          useResults: false
+    transition: exit
+  - name: exit
+    type: operation
+    actions:
+    end: true

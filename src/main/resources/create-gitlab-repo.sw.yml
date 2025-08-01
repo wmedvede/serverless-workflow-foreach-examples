@@ -1,0 +1,18 @@
+id: createGitlabRepo
+version: "1.0"
+name: Create Gitlab Repo
+functions:
+  - name: printMessage
+    type: custom
+    operation: sysout
+start: doIt
+states:
+  - name: doIt
+    type: operation
+    actions:
+      - name: printAction
+        functionRef:
+          refName: printMessage
+          arguments:
+            "message": "\"XXXXXXXXXXXXXXXXXXXXXXXXXX - Creating gitlab repository: \" + .repoName"
+    end: true

@@ -1,0 +1,19 @@
+id: createArgoCDConfig
+version: "1.0"
+name: Create ArgoCD Config
+functions:
+  - name: printMessage
+    type: custom
+    operation: sysout
+start: doIt
+states:
+  - name: doIt
+    type: operation
+    actions:
+      - name: printAction
+        functionRef:
+          refName: printMessage
+          arguments:
+            # Use the $stageItem to get access to the current stage.
+            message: "\"XXXXXXXXXXXXXXXXXXXXXXXXXX - Creating ArgoCD stage: config-\" + $stageItem.name + \"-\" + .repoName"
+    end: true

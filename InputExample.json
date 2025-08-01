@@ -1,0 +1,26 @@
+{
+  "repoName": "testing",
+  "stages": [
+    {
+      "name": "Stage1",
+      "description": "The Stage1",
+      "labels": {
+        "stage": "Stage1 Lbl"
+      }
+    },
+    {
+      "name": "Stage2",
+      "description": "The Stage2",
+      "labels": {
+        "stage": "Stage2 Lbl"
+      }
+    },
+    {
+      "name": "Stage3",
+      "description": "The Stage3",
+      "labels": {
+        "stage": "Stage3 Lbl"
+      }
+    }
+  ]
+}
